@@ -1,0 +1,15 @@
+version: '3.8'
+services:
+  php-apache-environment:
+    image: docker_test:tag
+    restart: unless-stopped
+    build:
+      context: ./
+      dockerfile: Dockerfile
+    container_name: docker_test
+    environment:
+      BEAMDB: prod
+    volumes:
+      - ./src:/var/www/html
+    ports:
+      - 5151:80
